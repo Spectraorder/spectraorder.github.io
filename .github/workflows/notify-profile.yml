@@ -1,0 +1,21 @@
+name: Sync news to GitHub profile
+
+# When news changes, ask the Spectraorder/Spectraorder profile repo to refresh its README.
+# Needs a fine-grained token saved as the PROFILE_SYNC_TOKEN secret, with
+# Contents: read and write on Spectraorder/Spectraorder only.
+on:
+  push:
+    branches: [main]
+    paths: ["_news/**"]
+  workflow_dispatch:
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger profile README sync
+        env:
+          GH_TOKEN: ${{ secrets.PROFILE_SYNC_TOKEN }}
+        run: |
+          gh api repos/Spectraorder/Spectraorder/dispatches \
+            -f event_type=news-updated
