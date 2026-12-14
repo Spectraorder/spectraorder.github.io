@@ -3,7 +3,7 @@
     <li>
       <strong>{{ item.role }}</strong>,
       {% if item.url %}<a href="{{ item.url }}">{{ item.name }}</a>{% else %}{{ item.name }}{% endif %},
-      {{ item.organization }}, {{ item.period }}
+      {% if item.organization %}{{ item.organization }}, {% endif %}{{ item.period }}
     </li>
   {% endfor %}
 </ul>
