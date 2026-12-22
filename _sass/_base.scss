@@ -1208,6 +1208,34 @@ nav[data-toggle="toc"] {
   z-index: 999;
 }
 
+// Click-to-enlarge for video previews (assets/js/zoom.js), matching medium-zoom.
+video[data-zoomable-video] {
+  cursor: zoom-in;
+}
+
+.video-zoom-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1040; // above the fixed navbar (1030)
+  opacity: 0;
+  cursor: zoom-out;
+  transition: opacity 300ms;
+
+  &.open {
+    opacity: 1;
+  }
+}
+
+.video-zoom-video {
+  position: fixed;
+  z-index: 1041;
+  max-width: none;
+  border-radius: 0.25rem;
+  cursor: zoom-out;
+  transform-origin: top left;
+  transition: transform 300ms cubic-bezier(0.2, 0, 0.2, 1);
+}
+
 #toc-sidebar {
   z-index: 1;
 }
